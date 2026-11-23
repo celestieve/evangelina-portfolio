@@ -42,7 +42,7 @@ This writes a compressed full-size `.webp` (used by the lightbox) plus an 800px 
 
 ## Pages (hash routes)
 
-`#/` contents · `#/work/<id>` case study (`/2` slider, `/3` gallery) · `#/studio` graphics · `#/about`.
+`#/` contents · `#/work/<id>` case study (then `/2`, `/3`… for its later pages; VTask has an extra process page before the slider) · `#/studio` graphics · `#/about`.
 Arrow keys ← → turn pages. Hash routes mean any static host works with no redirect setup.
 
 ## Testing responsiveness
@@ -53,7 +53,7 @@ Layouts to know about:
 - **Wider than 760px (landscape):** two-page spread that fills the window.
 - **Phones, and tablets held upright (≤1100px portrait):** pages stack and scroll; galleries become separate pages; nav sits above the book.
 
-**Automated screenshots** (6 widths × 9 pages, plus a check for sideways scrolling):
+**Automated screenshots** (6 widths × 10 pages, plus a check for sideways scrolling):
 
 ```bash
 npm i -D playwright

@@ -26,12 +26,13 @@ const ROUTES = [
   { name: '00-cover', hash: '', fresh: true },
   { name: '01-contents', hash: '#/' },
   { name: '02-case-intro', hash: '#/work/vtask' },
-  { name: '03-case-slider', hash: '#/work/vtask/2' },
-  { name: '04-case-gallery', hash: '#/work/vtask/3' },
-  { name: '05-graphics', hash: '#/studio' },
-  { name: '06-graphics-gallery', hash: '#/studio/2' },
-  { name: '07-side-projects', hash: '#/studio/4' },
-  { name: '08-about', hash: '#/about' },
+  { name: '03-case-process', hash: '#/work/vtask/2' },
+  { name: '04-case-slider', hash: '#/work/vtask/3' },
+  { name: '05-case-gallery', hash: '#/work/vtask/4' },
+  { name: '06-graphics', hash: '#/studio' },
+  { name: '07-graphics-gallery', hash: '#/studio/2' },
+  { name: '08-side-projects', hash: '#/studio/4' },
+  { name: '09-about', hash: '#/about' },
 ];
 
 const browser = await chromium.launch();

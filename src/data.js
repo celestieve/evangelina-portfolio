@@ -21,7 +21,21 @@ export const CASES = [
   { id: 'vtask', title: 'VTask', sub: 'Clinical task management', statusShort: 'live ✓', status: 'Live in production', tools: 'Claude Design, Claude Code, React, TypeScript', before: 1, after: 3,
     overview: 'Redesigned the task manager clinicians open every morning. I took it from wireframes through front-end code, API integration, QA and stakeholder sign-off.',
     problems: P([['Generic form controls', 'Standard inputs with no visual hierarchy or priority metadata.'], ['No urgency signal', 'Assignee, dates and notes were there, but nothing marked high-urgency work at a glance.']]),
-    solutions: P([['Show what matters on each task', 'Priority colors, who sent it and the time slot, right on the task.'], ['Cleaner components', 'I cleaned up the type, button states and form inputs so they match.']]),
+    solutions: P([['Show what matters on each task', 'Priority colors, who sent it and the time slot, right on the task.'], ['Due dates on the calendar', 'Urgent, due today and due soon labels, and every due date now shows up on the platform calendar.'], ['Cleaner components', 'I cleaned up the type, button states and form inputs so they match.']]),
+    // Sketch photo for the opening page: set src to asset('vtask-sketch.webp') once it's in images/
+    sketch: { src: null, cap: 'where it started: boxes on paper' },
+    note: 'biggest win: due dates now show up on the calendar',
+    process: {
+      steps: P([
+        ['Found the problems', 'I went through the old VTask myself and wrote down every issue I hit, then asked our customer success team what their customers kept complaining about.'],
+        ['Looked at what’s out there', 'I’d already built a task app before (Nexo), so I knew the market. I looked at Google Tasks, Notion and Monday to see what they all have in common and what makes each one different.'],
+        ['Talked to a real user', 'Our founder is also a doctor and has used all of these apps. Hearing how he uses them day to day ended up deciding most of the design.'],
+        ['Sketched, then built it with Claude', 'I started with simple box sketches. I had Claude rebuild the old VTask with our new design system first, then turn my sketches into real screens, and I kept changing the layout until it felt right.'],
+      ]),
+      blocks: [
+        { title: 'what changed', tone: 'sage', items: P([['Due dates that actually do something', 'In the old VTask, a due date was just a date. Nothing marked a task as urgent, due today or due soon, and it didn’t show up on the platform’s calendar. Adding both was my idea. Since launch, a lot more people use VTask, mostly because their due dates now show up on their calendar.']]) },
+        { title: 'what I had to cut', tone: 'ink', items: P([['Folder colors', 'The backend didn’t support them yet, so I took them out. Most of the design still worked, because it was built on features the old VTask already had.']]) },
+      ] },
     sections: [
       { h: 'High-density task inbox', img: 4 },
       { h: 'Side-panel task details', img: 5 },
@@ -118,9 +132,10 @@ add('', 'contents', { toc: true }, { collage: true });
 CASES.forEach((c, ci) => {
   const base = `work/${c.id}`;
   add(base, c.title,
-    { intro: true, outcome: c.outcome, num: c.num, title: c.title, sub: c.sub, overview: c.overview,
+    { intro: true, outcome: c.outcome, num: c.num, title: c.title, sub: c.sub, overview: c.overview, sketch: c.sketch,
       meta: [{ k: 'role', v: 'UX Designer & Frontend Developer' }, { k: 'status', v: c.status }, { k: 'tools', v: c.tools }] },
-    { probsol: true, problems: c.problems, solutions: c.solutions });
+    { probsol: true, problems: c.problems, solutions: c.solutions, note: c.note });
+  if (c.process) add(base, c.title, { process: true, steps: c.process.steps }, { blocks: c.process.blocks });
   add(base, c.title, null, null, { slider: true, title: c.title, before: c.beforeSrc, after: c.afterSrc });
   const K = c.sections.slice(0, 3).map((s, j) => ({ src: s.src, alt: s.h, bg: '#fff', rot: ROTS[(ci + j) % ROTS.length], cap: s.h }));
   add(base, c.title, null, null, gallery({ L: [{ ...K[0], h: '58cqh' }], R: K.slice(1).map((k) => ({ ...k, h: '27cqh' })) }));

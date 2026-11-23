@@ -5,6 +5,7 @@ import Img from './Img.jsx';
 export default function RightPage({ rp }) {
   if (rp.collage) return <Collage />;
   if (rp.probsol) return <ProblemSolution rp={rp} />;
+  if (rp.blocks) return <Blocks blocks={rp.blocks} />;
   if (rp.shot) return <Shot rp={rp} />;
   if (rp.aboutR) return <AboutRight />;
   return null;
@@ -50,6 +51,15 @@ function ProblemSolution({ rp }) {
     <div className="stack stack--gap-lg">
       <ListBlock title="the problem" items={rp.problems} tone="ink" />
       <ListBlock title="what I designed" items={rp.solutions} tone="sage" />
+      {rp.note && <div className="sticky-wrap"><p className="hand sticky">{rp.note}</p></div>}
+    </div>
+  );
+}
+
+function Blocks({ blocks }) {
+  return (
+    <div className="stack stack--gap-lg">
+      {blocks.map((b) => <ListBlock key={b.title} title={b.title} items={b.items} tone={b.tone} />)}
     </div>
   );
 }

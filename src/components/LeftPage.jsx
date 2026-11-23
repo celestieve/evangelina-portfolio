@@ -1,8 +1,10 @@
 import { CASES, SITE } from '../data.js';
+import Img from './Img.jsx';
 
 export default function LeftPage({ lp }) {
   if (lp.toc) return <Contents />;
   if (lp.intro) return <CaseIntro lp={lp} />;
+  if (lp.process) return <Process steps={lp.steps} />;
   if (lp.studioIntro) return <StudioIntro />;
   if (lp.aboutL) return <AboutLeft />;
   return null;
@@ -39,11 +41,46 @@ function CaseIntro({ lp }) {
         <span className="result-tag__value">{lp.outcome}</span>
       </div>
       <p className="case__overview">{lp.overview}</p>
+      {lp.sketch && <Sketch sketch={lp.sketch} />}
       <div className="meta">
         {lp.meta.map((m) => (
           <div key={m.k} className="meta__row"><span className="mono">{m.k}</span><span>{m.v}</span></div>
         ))}
       </div>
+    </div>
+  );
+}
+
+function Sketch({ sketch }) {
+  return (
+    <figure className="sketch">
+      <div className="photo sketch__photo">
+        <span className="tape" style={{ left: '34%', width: '32%', transform: 'rotate(-3deg)', zIndex: 2 }} />
+        {sketch.src
+          ? <Img src={sketch.src} alt={sketch.cap} sizes="(max-width: 760px) 80vw, 25vw" className="sketch__img" />
+          : <div className="sketch__empty mono">sketch photo goes here</div>}
+      </div>
+      <figcaption className="hand sketch__cap">{sketch.cap}</figcaption>
+    </figure>
+  );
+}
+
+function Process({ steps }) {
+  return (
+    <div className="stack stack--gap">
+      <div className="hand hand--label">process</div>
+      <h1 className="process__title">How I got <span className="sage">there.</span></h1>
+      <ol className="process__steps">
+        {steps.map((s, n) => (
+          <li key={s.h} className="process__step">
+            <span className="mono">{String(n + 1).padStart(2, '0')}</span>
+            <div>
+              <div className="list__h">{s.h}</div>
+              <div className="list__t">{s.t}</div>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
