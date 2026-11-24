@@ -42,7 +42,7 @@ This writes a compressed full-size `.webp` (used by the lightbox) plus an 800px 
 
 ## Pages (hash routes)
 
-`#/` contents · `#/work/<id>` case study (then `/2`, `/3`… for its later pages; VTask has an extra process page before the slider) · `#/studio` graphics · `#/about`.
+`#/` contents · `#/work/<id>` case study (then `/2`, `/3`… for its later pages; cases with a `process` in `src/data.js` get a process page before the slider) · `#/studio` graphics · `#/about`.
 Arrow keys ← → turn pages. Hash routes mean any static host works with no redirect setup.
 
 ## Testing responsiveness
