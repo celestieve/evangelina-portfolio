@@ -6,22 +6,40 @@
   },
   "calendar-4": {
     "width": 1600,
-    "height": 900,
+    "height": 913,
     "small": 800
   },
   "calendar-5": {
     "width": 1600,
-    "height": 900,
+    "height": 913,
     "small": 800
   },
   "calendar-6": {
     "width": 1600,
-    "height": 900,
+    "height": 911,
     "small": 800
   },
-  "calendar-7": {
+  "calendar-feature-list": {
     "width": 1600,
-    "height": 900,
+    "height": 1401,
+    "small": 800
+  },
+  "calendar-filter": {
+    "width": 628,
+    "height": 560
+  },
+  "calendar-form": {
+    "width": 1020,
+    "height": 1466,
+    "small": 800
+  },
+  "calendar-reminders": {
+    "width": 578,
+    "height": 348
+  },
+  "calendar-sketch": {
+    "width": 1600,
+    "height": 2682,
     "small": 800
   },
   "mixify-1": {

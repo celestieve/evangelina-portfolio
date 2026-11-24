@@ -149,8 +149,11 @@ img { display: block; max-width: 100%; }
 
 /* Taped sketch photo that fills the space between overview and meta */
 .sketch { flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2cqh; padding-top: 14px; }
-.sketch__photo { background: #fff; transform: rotate(-2deg); height: 100%; max-height: 38cqh; min-height: 0; display: flex; }
-.sketch__img, .sketch__empty { height: 100%; width: auto; aspect-ratio: 4 / 3; max-width: 100%; object-fit: cover; }
+.sketch__photos { flex: 1 1 0; min-height: 0; max-height: 38cqh; width: 100%; display: flex; align-items: center; justify-content: center; gap: 5%; }
+.sketch__photo { background: #fff; transform: rotate(var(--tilt, -2deg)); height: 100%; min-height: 0; min-width: 0; display: flex; }
+.sketch__photo .zoom { height: 100%; }
+.sketch__img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.sketch__empty { height: 100%; width: auto; aspect-ratio: 4 / 3; max-width: 100%; }
 .sketch__empty { display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; background: repeating-linear-gradient(135deg, #F3EEE1 0 8px, #EDE6D4 8px 16px); }
 .sketch__cap { font-size: clamp(16px, 3cqh, max(24px, min(3 * var(--fit), 35px))); transform: rotate(-1.5deg); text-align: center; }
 /* Too short a page to fit it: leave it out rather than squash it */
@@ -246,7 +249,8 @@ img { display: block; max-width: 100%; }
 .compare__tag--after { right: 12px; background: var(--sage); }
 .compare__hint { position: absolute; left: 0; right: 0; bottom: 9cqh; text-align: center; font-size: clamp(20px, 3.8cqh, max(30px, min(3.8 * var(--fit), 44px))); }
 
-.half { position: absolute; container-type: size; padding: 13cqh 9% 11cqh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5cqh; }
+/* Side padding % is of the whole spread (the containing block), so 4.5% = 9% of one page */
+.half { position: absolute; container-type: size; padding: 13cqh 4.5% 11cqh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5cqh; }
 .half__item { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 1.6cqh; max-width: 100%; min-height: 0; }
 .half__img { max-width: 100%; width: auto; height: auto; }
 .half__cap { font-size: clamp(18px, 3.6cqh, max(28px, min(3.6 * var(--fit), 41px))); text-align: center; max-width: 30ch; transform: rotate(-1deg); }
@@ -328,7 +332,10 @@ img { display: block; max-width: 100%; }
 .is-narrow .half__img { width: 100%; max-height: none !important; }
 .is-narrow .full__cap { top: 24px; }
 .is-narrow .sketch { flex: none; padding: 18px 0 8px; }
-.is-narrow .sketch__photo { height: auto; max-height: none; width: 82%; }
+.is-narrow .sketch__photos { flex: none; max-height: none; align-items: flex-start; }
+.is-narrow .sketch__photo { height: auto; width: 46%; }
+.is-narrow .sketch__photo:only-child { width: 82%; }
+.is-narrow .sketch__photo .zoom { height: auto; }
 .is-narrow .sketch__img, .is-narrow .sketch__empty { width: 100%; height: auto; }
 .is-narrow .sticky-wrap { padding: 8px 0; }
 

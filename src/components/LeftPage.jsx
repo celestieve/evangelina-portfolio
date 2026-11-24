@@ -1,5 +1,6 @@
 import { CASES, SITE } from '../data.js';
 import Img from './Img.jsx';
+import Lightbox, { useLightbox } from './Lightbox.jsx';
 
 export default function LeftPage({ lp }) {
   if (lp.toc) return <Contents />;
@@ -51,16 +52,32 @@ function CaseIntro({ lp }) {
   );
 }
 
+const SKETCH_TILT = ['-3deg', '2.5deg'];
+
 function Sketch({ sketch }) {
+  const zoom = useLightbox();
+  const photos = sketch.photos || [];
   return (
     <figure className="sketch">
-      <div className="photo sketch__photo">
-        <span className="tape" style={{ left: '34%', width: '32%', transform: 'rotate(-3deg)', zIndex: 2 }} />
-        {sketch.src
-          ? <Img src={sketch.src} alt={sketch.cap} sizes="(max-width: 760px) 80vw, 25vw" className="sketch__img" />
-          : <div className="sketch__empty mono">sketch photo goes here</div>}
+      <div className="sketch__photos">
+        {photos.length ? photos.map((p, i) => (
+          <div key={p.src} className="photo sketch__photo" style={{ '--tilt': SKETCH_TILT[i % 2] }}>
+            <span className="tape" style={{ left: '34%', width: '32%', transform: 'rotate(-3deg)', zIndex: 2 }} />
+            <button type="button" className="zoom" onClick={() => zoom.open(i)} aria-label={`View larger: ${p.alt}`}>
+              <Img src={p.src} alt={p.alt} sizes="(max-width: 760px) 45vw, 20vw" className="sketch__img" />
+            </button>
+          </div>
+        )) : (
+          <div className="photo sketch__photo">
+            <span className="tape" style={{ left: '34%', width: '32%', transform: 'rotate(-3deg)', zIndex: 2 }} />
+            <div className="sketch__empty mono">sketch photo goes here</div>
+          </div>
+        )}
       </div>
       <figcaption className="hand sketch__cap">{sketch.cap}</figcaption>
+      {photos.length > 0 && (
+        <Lightbox items={photos.map((p) => ({ ...p, cap: sketch.cap }))} index={zoom.index} onClose={zoom.close} onChange={zoom.setIndex} />
+      )}
     </figure>
   );
 }

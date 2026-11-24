@@ -22,8 +22,8 @@ export const CASES = [
     overview: 'Redesigned the task manager clinicians open every morning. I took it from wireframes through front-end code, API integration, QA and stakeholder sign-off.',
     problems: P([['Generic form controls', 'Standard inputs with no visual hierarchy or priority metadata.'], ['No urgency signal', 'Assignee, dates and notes were there, but nothing marked high-urgency work at a glance.']]),
     solutions: P([['Show what matters on each task', 'Priority colors, who sent it and the time slot, right on the task.'], ['Due dates on the calendar', 'Urgent, due today and due soon labels, and every due date now shows up on the platform calendar.'], ['Cleaner components', 'I cleaned up the type, button states and form inputs so they match.']]),
-    // Sketch photo for the opening page: set src to asset('vtask-sketch.webp') once it's in images/
-    sketch: { src: null, cap: 'where it started: boxes on paper' },
+    // Sketch photos for the opening page (1 or 2). Clean phone photos with scripts/clean-scan.mjs first.
+    sketch: { cap: 'where it started: boxes on paper', photos: [] },
     note: 'biggest win: due dates now show up on the calendar',
     process: {
       steps: P([
@@ -52,8 +52,10 @@ export const CASES = [
     overview: 'Rebuilt the platform calendar so everything with a date shows up in one place: events, meetings, reminders and VTask deadlines.',
     problems: P([['Bare calendar', 'You could only add events by going through collaborations. Clicking an event just sent you back to the collaboration, and hovering only showed the patient, event name and time.'], ['Easy to forget things', 'Task due dates and reminders only lived inside VTask, so you had to go looking for them.']]),
     solutions: P([['One calendar for everything', 'Events, meetings, reminders and VTask deadlines in one view, each with its own color.'], ['Filter by type', 'Turn each event type on or off.'], ['Accept or decline invites', 'I added this so the host can see who can make it and reschedule if needed, like Google Calendar does.']]),
-    // Sketch photo for the opening page: set src to asset('calendar-sketch.webp') once it's in images/
-    sketch: { src: null, cap: 'a feature list first, then sketches' },
+    sketch: { cap: 'a feature list first, then sketches', photos: [
+      { src: asset('calendar-feature-list.webp'), alt: 'My handwritten feature list for the calendar' },
+      { src: asset('calendar-sketch.webp'), alt: 'Pencil sketch of the calendar layout: header ideas, reminders and month view' },
+    ] },
     note: 'people use it a lot more now because it’s easier to look at',
     process: {
       steps: P([
@@ -69,10 +71,15 @@ export const CASES = [
         ]) },
         { title: 'what’s next', tone: 'ink', items: P([['Two more event types', 'The plan was six. Four are live now, and collaborations and telemedicine get added once those features are done.']]) },
       ] },
+    // Two shots: each gets a whole page
     sections: [
-      { h: 'The schedule view', img: 5 },
-      { h: 'Accept or decline from the sidebar', img: 6 },
-      { h: 'Right sidebar', img: 7 } ] },
+      { h: 'VTask deadlines show up on the calendar', img: 5 },
+      { h: 'Accept or decline, and see who’s coming', img: 6 } ],
+    // Extra "up close" page for small UI pieces: first one big on the left, the rest on the right
+    upClose: [
+      { h: 'making a new event', file: 'calendar-form.webp' },
+      { h: 'today’s reminders, VTask deadlines included', file: 'calendar-reminders.webp' },
+      { h: 'turn event types on or off', file: 'calendar-filter.webp' } ] },
   { id: 'vmail', title: 'VMail', sub: 'Clinical messaging & escalation', statusShort: 'prototype', status: 'Interactive prototype + specs', tools: 'Claude Design, React', before: 1, after: 2,
     overview: 'Turned a flat inbox into a three-panel layout, and added a way to turn a conversation into a referral.',
     problems: P([['Flat inbox', 'No multi-panel context, cross-cutting tags or folder trees.'], ['Page-jump navigation', 'Reading threads, checking attachments or managing permissions all meant leaving the list.']]),
@@ -124,6 +131,7 @@ CASES.forEach((c, i) => {
   c.afterSrc = IMG(c.id, c.after);
   c.outcome = OUTCOMES[c.id];
   c.sections.forEach((s) => { s.src = IMG(c.id, s.img); });
+  c.upClose?.forEach((s) => { s.src = asset(s.file); });
 });
 
 export const SKILLS = ['Figma', 'Claude Design', 'Claude Code', 'React', 'TypeScript', 'Tailwind', 'Vue', 'Node.js', 'Firebase', 'Git / GitHub', 'Usability testing', 'Design systems', 'Photoshop', 'Illustrator', 'Lightroom'];
@@ -155,7 +163,13 @@ CASES.forEach((c, ci) => {
   if (c.process) add(base, c.title, { process: true, steps: c.process.steps }, { blocks: c.process.blocks });
   add(base, c.title, null, null, { slider: true, title: c.title, before: c.beforeSrc, after: c.afterSrc });
   const K = c.sections.slice(0, 3).map((s, j) => ({ src: s.src, alt: s.h, bg: '#fff', rot: ROTS[(ci + j) % ROTS.length], cap: s.h }));
-  add(base, c.title, null, null, gallery({ L: [{ ...K[0], h: '58cqh' }], R: K.slice(1).map((k) => ({ ...k, h: '27cqh' })) }));
+  // With only two shots, the right one gets a whole page too
+  const rh = K.length === 2 ? '58cqh' : '27cqh';
+  add(base, c.title, null, null, gallery({ L: [{ ...K[0], h: '58cqh' }], R: K.slice(1).map((k) => ({ ...k, h: rh })) }));
+  if (c.upClose) {
+    const U = c.upClose.map((s, j) => ({ src: s.src, alt: s.h, bg: '#fff', rot: ROTS[(ci + j + 3) % ROTS.length], cap: s.h }));
+    add(base, c.title, null, null, gallery({ cap: 'up close', L: [{ ...U[0], h: '58cqh' }], R: U.slice(1).map((u) => ({ ...u, h: '27cqh' })) }));
+  }
 });
 
 const V = (n, rot) => ({ src: asset(`vsa-${n}.webp`), alt: 'VSA reveal graphic', bg: '#191919', rot });
