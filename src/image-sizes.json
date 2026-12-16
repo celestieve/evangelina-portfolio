@@ -108,28 +108,50 @@
   },
   "vdrive-1": {
     "width": 1600,
-    "height": 739,
+    "height": 843,
     "small": 800
   },
   "vdrive-2": {
     "width": 1600,
-    "height": 900,
+    "height": 952,
     "small": 800
   },
   "vdrive-3": {
     "width": 1600,
-    "height": 900,
+    "height": 1101,
     "small": 800
   },
   "vdrive-4": {
-    "width": 1600,
-    "height": 900,
-    "small": 800
+    "width": 980,
+    "height": 1060
   },
   "vdrive-5": {
     "width": 1600,
-    "height": 900,
+    "height": 1277,
     "small": 800
+  },
+  "vdrive-notes-1": {
+    "width": 995,
+    "height": 1590
+  },
+  "vdrive-notes-2": {
+    "width": 1065,
+    "height": 430,
+    "small": 800
+  },
+  "vdrive-sharing-old": {
+    "width": 1600,
+    "height": 651,
+    "small": 800
+  },
+  "vdrive-type-filter": {
+    "width": 1150,
+    "height": 860,
+    "small": 800
+  },
+  "vdrive-upload": {
+    "width": 980,
+    "height": 1020
   },
   "vfax-1": {
     "width": 1600,

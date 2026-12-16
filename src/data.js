@@ -42,14 +42,40 @@ export const CASES = [
       { h: 'High-density task inbox', img: 4 },
       { h: 'Side-panel task details', img: 5 },
       { h: 'Custom lists', img: 6 } ] },
-  { id: 'vdrive', title: 'VDrive', sub: 'Enterprise health asset management', statusShort: 'POC → eng', status: 'Prototype + POC code delivered to engineering', tools: 'Claude Design, Claude Code, React', before: 1, after: 2,
-    overview: 'Redesigned how clinicians store and share files, with stricter sharing settings and a quicker way to open medical images in VitalPACS.',
-    problems: P([['Generic file explorer', 'A basic list with no thumbnails or high-density metadata filters.'], ['Unrestricted sharing', 'Downloads had no granular permissions, passcodes or domain safeguards.']]),
-    solutions: P([['Open images in VitalPACS', 'A built-in image viewer with a button that opens the study in VitalPACS.'], ['Clearer permissions', 'One tab for who can access a file, another for link settings.']]),
+  { id: 'vdrive', title: 'VDrive', sub: 'File storage & sharing', statusShort: 'live ✓', status: 'Live in production', tools: 'Claude Code, React', before: 1, after: 2,
+    overview: 'VDrive is where doctors and staff store and share files, kind of like Dropbox. It didn’t exist in our new platform yet, so I redesigned it before it was built. It’s now live.',
+    problems: P([['Confusing sidebar', 'DICOM Upload History had its own tab but no upload button, and it wasn’t clear why it was separate.'], ['Hidden menus', 'You had to right-click a file or folder to get its menu. Someone new wouldn’t know that.'], ['Messy sharing', 'Picking a person and making a public link that expires in 1–3 days were mixed into one pop-up.']]),
+    solutions: P([['Three-dot menu on everything', 'Every file and folder has one, so the menu is easy to find.'], ['Share like Google Drive', 'Pick a person and the file shows up in their account. You can see who has access and remove anyone.'], ['DICOM as a filter', 'I removed the DICOM tab and made it a file type filter.']]),
+    sketch: { cap: 'my notes on the old VDrive and Google Drive, then my fix list', photos: [
+      { src: asset('vdrive-notes-1.webp'), alt: 'Notebook page: notes on the old VDrive sidebar, Google Drive, and the menus for folders and files' },
+      { src: asset('vdrive-notes-2.webp'), alt: 'Notebook page: list of things to fix, like image preview size, uploads and colors' },
+    ] },
+    process: {
+      note: 'Lesson learned: starting from screenshots cost me time',
+      steps: P([
+        ['Went through the old VDrive', 'I took notes on every menu and what the sidebar had, from My Files to Shared with me.'],
+        ['Checked the confusing parts', 'DICOM Upload History didn’t make sense to me, so I asked the founder about it. It was just a way to sort DICOM uploads.'],
+        ['Studied Google Drive', 'I looked at how its layout and menus work for files and folders, and what VDrive was missing.'],
+        ['Made a list of fixes', 'Then I went back to the old design and wrote down what needed to be fixed and what should be added.'],
+        ['Built it with Claude Code', 'I gave it screenshots of the old VDrive to recreate, then fixed one area at a time. It worked, but it wasn’t the most efficient way, and I lost some time doing it like that.'],
+      ]),
+      blocks: [
+        { title: 'also from my fix list', tone: 'sage', items: P([
+          ['Zoom into images', 'Image previews were too small, so I made them bigger and added zoom.'],
+          ['Easier uploads', 'Drag files in or use the upload pop-up, with a progress bar.'],
+        ]) },
+        { title: 'what happened next', tone: 'ink', items: P([
+          ['Feedback', 'Some things changed in how certain features work, but most of my design got the go-ahead. It’s now live.'],
+        ]) },
+      ] },
     sections: [
-      { h: 'The file workspace', img: 3 },
-      { h: 'Sharing settings', img: 4 },
-      { h: 'DICOM preview → VitalPACS', img: 5 } ] },
+      { h: 'a three-dot menu on every file and folder', img: 3 },
+      { h: 'share with a person, not a link', img: 4 },
+      { h: 'bigger previews you can zoom into', img: 5 } ],
+    upClose: [
+      { h: 'the old way to share: pick someone, then make a link', file: 'vdrive-sharing-old.webp' },
+      { h: 'DICOM is now a file type filter', file: 'vdrive-type-filter.webp' },
+      { h: 'drag files in or browse to upload', file: 'vdrive-upload.webp' } ] },
   { id: 'calendar', title: 'VCalendar', sub: 'Unified clinical scheduling', statusShort: 'live ✓', status: 'Live in production', tools: 'Claude Design, Claude Code, React', before: 1, after: 4,
     overview: 'Rebuilt the platform calendar so everything with a date shows up in one place: events, meetings, reminders and VTask deadlines.',
     problems: P([['Bare calendar', 'You could only add events by going through collaborations. Clicking an event just sent you back to the collaboration, and hovering only showed the patient, event name and time.'], ['Easy to forget things', 'Task due dates and reminders only lived inside VTask, so you had to go looking for them.']]),
@@ -141,7 +167,7 @@ export const CASES = [
 const OUTCOMES = {
   vtask: 'shipped to production ✓',
   onboarding: '12 fields → 4, 10 tour stops → 3',
-  vdrive: 'POC handed to engineering',
+  vdrive: 'redesigned and live',
   calendar: 'live and used a lot more',
   vmail: 'fully redesigned and live',
   rounds: 'no more re-entering patient data',
@@ -184,7 +210,7 @@ CASES.forEach((c, ci) => {
     { intro: true, outcome: c.outcome, num: c.num, title: c.title, sub: c.sub, overview: c.overview, sketch: c.sketch,
       meta: [{ k: 'role', v: 'UX Designer & Frontend Developer' }, { k: 'status', v: c.status }, { k: 'tools', v: c.tools }] },
     { probsol: true, problems: c.problems, solutions: c.solutions, note: c.note });
-  if (c.process) add(base, c.title, { process: true, steps: c.process.steps }, { blocks: c.process.blocks });
+  if (c.process) add(base, c.title, { process: true, steps: c.process.steps }, { blocks: c.process.blocks, note: c.process.note });
   add(base, c.title, null, null, { slider: true, title: c.title, before: c.beforeSrc, after: c.afterSrc });
   const K = c.sections.slice(0, 3).map((s, j) => ({ src: s.src, alt: s.h, bg: '#fff', rot: ROTS[(ci + j) % ROTS.length], cap: s.h }));
   // With only two shots, the right one gets a whole page too
