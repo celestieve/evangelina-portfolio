@@ -163,22 +163,47 @@
   },
   "vmail-2": {
     "width": 1600,
-    "height": 900,
+    "height": 952,
     "small": 800
   },
   "vmail-3": {
     "width": 1600,
-    "height": 900,
+    "height": 1524,
     "small": 800
   },
   "vmail-4": {
     "width": 1600,
-    "height": 900,
+    "height": 605,
     "small": 800
   },
   "vmail-5": {
     "width": 1600,
-    "height": 900,
+    "height": 898,
+    "small": 800
+  },
+  "vmail-composer": {
+    "width": 1600,
+    "height": 917,
+    "small": 800
+  },
+  "vmail-gmail": {
+    "width": 1600,
+    "height": 1000,
+    "small": 800
+  },
+  "vmail-option-1": {
+    "width": 1600,
+    "height": 993,
+    "small": 800
+  },
+  "vmail-option-5": {
+    "width": 1600,
+    "height": 1017,
+    "small": 800
+  },
+  "vmail-v2": {
+    "width": 1600,
+    "height": 1005,
     "small": 800
   },
   "vsa-1": {

@@ -82,14 +82,36 @@ export const CASES = [
       { h: 'making a new event', file: 'calendar-form.webp' },
       { h: 'today’s reminders, VTask deadlines included', file: 'calendar-reminders.webp' },
       { h: 'turn event types on or off', file: 'calendar-filter.webp' } ] },
-  { id: 'vmail', title: 'VMail', sub: 'Clinical messaging & escalation', statusShort: 'prototype', status: 'Interactive prototype + specs', tools: 'Claude Design, React', before: 1, after: 2,
-    overview: 'Turned a flat inbox into a three-panel layout, and added a way to turn a conversation into a referral.',
-    problems: P([['Flat inbox', 'No multi-panel context, cross-cutting tags or folder trees.'], ['Page-jump navigation', 'Reading threads, checking attachments or managing permissions all meant leaving the list.']]),
-    solutions: P([['Three-panel layout', 'Folders, conversation list and the active thread in one viewport.'], ['Message to referral', 'A conversation can become a referral without starting over.']]),
+  { id: 'vmail', title: 'VMail', sub: 'Clinical messaging & escalation', statusShort: 'live ✓', status: 'Live in production', tools: 'Claude Design, React', before: 1, after: 2,
+    overview: 'Redesigned VMail, the platform’s HIPAA-compliant messaging, into an Outlook-style three-panel layout. Doctors and staff use it every day to talk about things that aren’t tied to one patient.',
+    problems: P([['Outdated and hard to use', 'The old VMail didn’t match the rest of the new platform. Navigation was inconsistent, and actions like forward, tag and archive were hard to find.'], ['Engineering was waiting', 'The backend was almost done, but there was no design for the frontend team to build from.']]),
+    solutions: P([['Three-panel layout', 'Folders and tags, the conversation list and the open thread, all on one screen, like Outlook.'], ['Actions you can see', 'Reply, forward, flag, pin and archive sit right above the thread.'], ['Thread to collaboration', 'Pick which messages, files and people carry over into a new collaboration, or attach them to one you’re already in.']]),
+    sketch: { cap: 'two of five starting points from Claude Design', photos: [
+      { src: asset('vmail-option-1.webp'), alt: 'Claude Design option 1: stacked collapsible cards' },
+      { src: asset('vmail-option-5.webp'), alt: 'Claude Design option 5: compact thread with a structured composer' },
+    ] },
+    note: 'I redesigned everything except one thing: messages still read like texts',
+    process: {
+      steps: P([
+        ['Started with what the founder wanted', 'He wanted VMail to feel like other email apps, especially Outlook, so I went through Outlook to see what it offers.'],
+        ['Compared it with Gmail', 'Gmail is what I use every day, so I looked at what it does differently from Outlook.'],
+        ['Got starting points from Claude Design', 'I had it make a few base designs, then picked what I liked from each one and wrote it down.'],
+        ['Redid almost everything', 'The founder wanted the whole thing redesigned except how messages show up. They still look like text messages, like in the old VMail.'],
+      ]),
+      blocks: [
+        { title: 'what changed', tone: 'sage', items: P([
+          ['From Gmail-style to texting-style', 'My first version was laid out like Gmail. The founder wanted it closer to a messaging app, so I changed how threads show up.'],
+          ['Saving a thread to a collaboration', 'Doctors often want to save what was said in a thread to a collaboration. That was already possible, but I redesigned it so you choose exactly which messages, files and people carry over, or search for a collaboration you’re already in.'],
+        ]) },
+      ] },
     sections: [
-      { h: 'Three-panel workspace', img: 3 },
-      { h: 'Selection & composition', img: 4 },
-      { h: 'Attachments & escalation', img: 5 } ] },
+      { h: 'turn a thread into a collaboration', img: 3 },
+      { h: 'every file in a thread, in one place', img: 4 },
+      { h: 'escalate right from the thread', img: 5 } ],
+    upClose: [
+      { h: 'v2: my favorite parts from each option', file: 'vmail-v2.webp' },
+      { h: 'the Gmail-style version, before feedback', file: 'vmail-gmail.webp' },
+      { h: 'the composer, before and after', file: 'vmail-composer.webp' } ] },
   { id: 'rounds', title: 'VitalRounds', sub: 'Conference workspace', statusShort: 'prototype', status: 'Interactive prototype + specs', tools: 'Claude Design, React', before: 1, after: 4,
     overview: 'Built one place for case conferences, so care teams stop re-entering patient data and can choose how much they see during a live discussion.',
     problems: P([['Siloed systems', 'Case discussions lived apart from referrals, so clinicians re-entered patient data by hand.'], ['Context loss', 'Reviewing history during live rounds meant toggling between apps.']]),
@@ -121,7 +143,7 @@ const OUTCOMES = {
   onboarding: '12 fields → 4, 10 tour stops → 3',
   vdrive: 'POC handed to engineering',
   calendar: 'live and used a lot more',
-  vmail: 'message → referral in one step',
+  vmail: 'fully redesigned and live',
   rounds: 'no more re-entering patient data',
   vfax: 'AI fills 26 fields, staff check',
 };
