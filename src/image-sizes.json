@@ -83,27 +83,42 @@
   },
   "rounds-1": {
     "width": 1600,
-    "height": 737,
+    "height": 843,
+    "small": 800
+  },
+  "rounds-2": {
+    "width": 1600,
+    "height": 952,
+    "small": 800
+  },
+  "rounds-3": {
+    "width": 1600,
+    "height": 1639,
     "small": 800
   },
   "rounds-4": {
     "width": 1600,
-    "height": 900,
+    "height": 1203,
     "small": 800
   },
   "rounds-5": {
     "width": 1600,
-    "height": 900,
+    "height": 864,
     "small": 800
   },
-  "rounds-6": {
-    "width": 1600,
-    "height": 900,
+  "rounds-conclusion-old": {
+    "width": 1310,
+    "height": 464,
     "small": 800
   },
-  "rounds-7": {
-    "width": 1600,
-    "height": 900,
+  "rounds-files-old": {
+    "width": 1304,
+    "height": 1062,
+    "small": 800
+  },
+  "rounds-notes": {
+    "width": 1345,
+    "height": 2062,
     "small": 800
   },
   "vdrive-1": {

@@ -138,14 +138,41 @@ export const CASES = [
       { h: 'v2: my favorite parts from each option', file: 'vmail-v2.webp' },
       { h: 'the Gmail-style version, before feedback', file: 'vmail-gmail.webp' },
       { h: 'the composer, before and after', file: 'vmail-composer.webp' } ] },
-  { id: 'rounds', title: 'VitalRounds', sub: 'Conference workspace', statusShort: 'prototype', status: 'Interactive prototype + specs', tools: 'Claude Design, React', before: 1, after: 4,
-    overview: 'Built one place for case conferences, so care teams stop re-entering patient data and can choose how much they see during a live discussion.',
-    problems: P([['Siloed systems', 'Case discussions lived apart from referrals, so clinicians re-entered patient data by hand.'], ['Context loss', 'Reviewing history during live rounds meant toggling between apps.']]),
-    solutions: P([['One workspace', 'A case list on the left that stays put while you open each case.'], ['Show or hide sections', 'Hide what you don’t need, bring it back anytime, and toggle the chat.']]),
+  { id: 'rounds', title: 'VitalRounds', sub: 'Case conferences', statusShort: 'live ✓', status: 'Live in production', tools: 'Claude Code, React', before: 1, after: 2,
+    overview: 'VitalRounds is where care teams hold case conferences, like tumor boards. They add patient cases, talk them through, share files and join a video call in one place. I redesigned it, and it’s now live.',
+    problems: P([['Too many steps to start a case', 'To turn a collaboration into a VitalRounds case, you had to make a new conference, then go back and add it while remembering all the info.'], ['Lots of scrolling', 'Images and files were in one long list, so finding something took a lot of scrolling.'], ['Only a conclusion box', 'Each case had one text box for the conclusion. There was no place for notes and no quick report.']]),
+    solutions: P([['One-click convert', 'A button in collaborations turns it into a VitalRounds case. Both stay open and linked.'], ['Files in tabs', 'Files are split into All, Media and Documents, so there’s less scrolling.'], ['Meeting minutes', 'A section for each patient plus general notes. You can see who took notes and who edited last, and download them.']]),
+    sketch: { cap: 'what VitalRounds did, then my new ideas', photos: [
+      { src: asset('rounds-notes.webp'), alt: 'Notebook page: notes on what the old VitalRounds did, then a list of new ideas' },
+    ] },
+    process: {
+      note: 'Meeting minutes were my idea',
+      steps: P([
+        ['Wrote down what it did', 'I went through the old VitalRounds and wrote down every feature.'],
+        ['Added my own ideas', 'Then I wrote down new ideas, like a better timeline and keeping the top area the same when you switch cases.'],
+        ['Met with customer success', 'Someone from our customer success team explained how doctors use it and what they complained about.'],
+        ['Built it with Claude Code', 'I started with Claude Code and kept going through many drafts.'],
+        ['Worked through feedback', 'It was a big feature, so there were things we had to work on together. It’s now live.'],
+      ]),
+      blocks: [
+        { title: 'what customer success asked for', tone: 'sage', items: P([
+          ['Convert to a case', 'A button in collaborations to make it a VitalRounds case.'],
+          ['Less scrolling', 'A better way to show images and files.'],
+          ['Notes and a faster report', 'Notes on each case, a quicker report and a way to copy files and info. Meeting minutes covered these.'],
+        ]) },
+        { title: 'my other ideas', tone: 'ink', items: P([
+          ['Timeline with zoom', 'The timeline got better tools, like zooming in and out.'],
+          ['Call links', 'I made joining the call work like Zoom and Google Meet.'],
+          ['Left out', 'Syncing patient info from other hospitals’ EMR systems. It takes a lot to work with each one.'],
+        ]) },
+      ] },
     sections: [
-      { h: 'The case workspace', img: 5 },
-      { h: 'Referral conversion', img: 6 },
-      { h: 'Meeting minutes', img: 7 } ] },
+      { h: 'files split into All, Media and Documents', img: 3 },
+      { h: 'meeting minutes, with a section for each patient', img: 4 },
+      { h: 'a timeline you can zoom in and out of', img: 5 } ],
+    upClose: [
+      { h: 'the old files: one long list to scroll through', file: 'rounds-files-old.webp' },
+      { h: 'the old report: one conclusion box per case', file: 'rounds-conclusion-old.webp' } ] },
   { id: 'vfax', title: 'VFax', sub: 'Shared fax inbox & AI triage', statusShort: 'prototype', status: 'Interactive prototype + specs', tools: 'Claude Design, React', before: 1, after: 3,
     overview: 'Turned shared fax lines into a team inbox where it’s clear who owns each fax, and AI fills in referral forms that staff can check.',
     problems: P([['Ownerless queue', 'Shared lines were an unorganized pile, so faxes got missed or worked twice.'], ['Destructive filing', 'Filing moved faxes out of the queue and hid ongoing work from the team.']]),
@@ -170,7 +197,7 @@ const OUTCOMES = {
   vdrive: 'redesigned and live',
   calendar: 'live and used a lot more',
   vmail: 'fully redesigned and live',
-  rounds: 'no more re-entering patient data',
+  rounds: 'redesigned and live',
   vfax: 'AI fills 26 fields, staff check',
 };
 
