@@ -173,14 +173,35 @@ export const CASES = [
     upClose: [
       { h: 'the old files: one long list to scroll through', file: 'rounds-files-old.webp' },
       { h: 'the old report: one conclusion box per case', file: 'rounds-conclusion-old.webp' } ] },
-  { id: 'vfax', title: 'VFax', sub: 'Shared fax inbox & AI triage', statusShort: 'prototype', status: 'Interactive prototype + specs', tools: 'Claude Design, React', before: 1, after: 3,
-    overview: 'Turned shared fax lines into a team inbox where it’s clear who owns each fax, and AI fills in referral forms that staff can check.',
-    problems: P([['Ownerless queue', 'Shared lines were an unorganized pile, so faxes got missed or worked twice.'], ['Destructive filing', 'Filing moved faxes out of the queue and hid ongoing work from the team.']]),
-    solutions: P([['Clear owners', 'Each fax shows who has it, and "Assign to me" takes one click.'], ['Folders as tags', 'Filing a fax tags it instead of hiding it from the team.']]),
+  { id: 'vfax', title: 'VFax', sub: 'Shared fax inbox', statusShort: 'live ✓', status: 'Live in production', tools: 'Claude Code, React', before: 1, after: 2,
+    overview: 'VFax is how groups of doctors and staff get and manage faxes inside VitalEngine. Faxes are still a big part of healthcare, like referrals, insurance approvals and lab results. It wasn’t in our new platform yet, so I redesigned it. It’s now live.',
+    problems: P([['Confusing sidebar', 'At a glance it looked like you were seeing all your faxes, but it only showed one fax group. You had to use “Show all fax” at the top to see everything.'], ['Viewer opened a new tab', '“View in larger screen” sent you to a different tab instead of opening the fax in the site.'], ['Clunky assigning', 'Assigning a fax opened a pop-up with a dropdown, and the layout had a lot of empty space at the top.']]),
+    solutions: P([['One inbox with tabs', 'Inbox, Done and Trash on the side, with All, Assigned to Me, All Assigned and All Unassigned as tabs on top.'], ['Reader view', 'Open the fax right in the site and flip through the pages or zoom in.'], ['Quick assign menu', 'Click “Assign to me”, or pick someone from a small menu next to the fax.']]),
+    process: {
+      note: 'I reworked the UI, not the features',
+      steps: P([
+        ['Went through the old VFax', 'I clicked through everything and wrote down what bugged me, starting with the sidebar.'],
+        ['Talked to the team', 'I met with the founder and the customer success team, and they added a few ideas.'],
+        ['Built it with Claude Code', 'I rebuilt each screen with Claude Code, keeping all the features VFax already had.'],
+        ['Feedback', 'Not much changed. A lot of people liked it, and it’s now live.'],
+      ]),
+      blocks: [
+        { title: 'also cleaned up', tone: 'sage', items: P([
+          ['AI collaboration screen', 'The AI reads the fax, pulls out the patient info and fills in a new collaboration. Staff check it before they hit create.'],
+          ['Less empty space', 'The top of the old pages had a lot of space. The new layout fits more on the screen.'],
+        ]) },
+        { title: 'already there', tone: 'ink', items: P([
+          ['Same features', 'The audit trail, shared folders and splitting a fax into documents already existed. I reworked how they look and work.'],
+        ]) },
+      ] },
     sections: [
-      { h: 'AI fills it in, people check it', img: 4 },
-      { h: 'The inbox', img: 5 },
-      { h: 'Audit trail', img: 6 } ] },
+      { h: 'the reader view opens the fax in the site', img: 3 },
+      { h: 'assign from a quick menu', img: 4 },
+      { h: 'the audit trail: who did what, and when', img: 5 } ],
+    upClose: [
+      { h: 'the old sidebar: one fax group, with “Show all fax” at the top', file: 'vfax-sidebar-old.webp' },
+      { h: 'the old viewer: “View in larger screen” opened a new tab', file: 'vfax-viewer-old.webp' },
+      { h: 'the old way to assign: a pop-up', file: 'vfax-assign-old.webp' } ] },
   { id: 'onboarding', title: 'Onboarding', sub: 'First-login workspace', statusShort: 'prototype', status: 'Interactive prototype + specs', tools: 'Claude Design, React', before: 1, after: 2,
     overview: 'Replaced an empty first login with a short flow: confirm your details, find your coworkers and take a quick tour.',
     problems: P([['Redundant data entry', 'Uninvited users filled 12+ fields (NPI, address, specialty); invited users landed on an empty dashboard.'], ['Empty first screen', 'No coworkers, no compliance check and nothing explaining the tools.']]),
@@ -198,7 +219,7 @@ const OUTCOMES = {
   calendar: 'live and used a lot more',
   vmail: 'fully redesigned and live',
   rounds: 'redesigned and live',
-  vfax: 'AI fills 26 fields, staff check',
+  vfax: 'redesigned and live',
 };
 
 CASES.forEach((c, i) => {

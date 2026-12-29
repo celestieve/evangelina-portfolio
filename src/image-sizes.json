@@ -170,27 +170,41 @@
   },
   "vfax-1": {
     "width": 1600,
-    "height": 737,
+    "height": 842,
+    "small": 800
+  },
+  "vfax-2": {
+    "width": 1600,
+    "height": 952,
     "small": 800
   },
   "vfax-3": {
     "width": 1600,
-    "height": 911,
+    "height": 952,
     "small": 800
   },
   "vfax-4": {
     "width": 1600,
-    "height": 913,
+    "height": 479,
     "small": 800
   },
   "vfax-5": {
-    "width": 1600,
-    "height": 900,
+    "width": 1344,
+    "height": 1455,
     "small": 800
   },
-  "vfax-6": {
+  "vfax-assign-old": {
+    "width": 1100,
+    "height": 476,
+    "small": 800
+  },
+  "vfax-sidebar-old": {
+    "width": 504,
+    "height": 1506
+  },
+  "vfax-viewer-old": {
     "width": 1600,
-    "height": 915,
+    "height": 398,
     "small": 800
   },
   "vmail-1": {
