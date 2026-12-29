@@ -59,22 +59,26 @@
   },
   "onboarding-2": {
     "width": 1600,
-    "height": 900,
+    "height": 889,
+    "small": 800
+  },
+  "onboarding-3": {
+    "width": 1322,
+    "height": 1318,
     "small": 800
   },
   "onboarding-4": {
-    "width": 1370,
-    "height": 1530,
+    "width": 1230,
+    "height": 950,
     "small": 800
   },
   "onboarding-5": {
-    "width": 1384,
-    "height": 1398,
-    "small": 800
+    "width": 960,
+    "height": 720
   },
-  "onboarding-6": {
-    "width": 1408,
-    "height": 1054,
+  "onboarding-welcome": {
+    "width": 1322,
+    "height": 945,
     "small": 800
   },
   "portrait": {

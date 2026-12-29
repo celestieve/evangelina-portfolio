@@ -202,19 +202,39 @@ export const CASES = [
       { h: 'the old sidebar: one fax group, with “Show all fax” at the top', file: 'vfax-sidebar-old.webp' },
       { h: 'the old viewer: “View in larger screen” opened a new tab', file: 'vfax-viewer-old.webp' },
       { h: 'the old way to assign: a pop-up', file: 'vfax-assign-old.webp' } ] },
-  { id: 'onboarding', title: 'Onboarding', sub: 'First-login workspace', statusShort: 'prototype', status: 'Interactive prototype + specs', tools: 'Claude Design, React', before: 1, after: 2,
-    overview: 'Replaced an empty first login with a short flow: confirm your details, find your coworkers and take a quick tour.',
-    problems: P([['Redundant data entry', 'Uninvited users filled 12+ fields (NPI, address, specialty); invited users landed on an empty dashboard.'], ['Empty first screen', 'No coworkers, no compliance check and nothing explaining the tools.']]),
-    solutions: P([['Activation & compliance', 'Email-link activation, SMS verification, password setup and HIPAA agreement.'], ['Confirm instead of retype', 'We already had most of the info from sales, so 12 fields became 4.']]),
+  { id: 'onboarding', title: 'Onboarding', sub: 'First login for new users', statusShort: 'live ✓', status: 'Live in production', tools: 'Claude Design, Claude Code, React', before: 1, after: 2,
+    overview: 'There was no onboarding before, so I designed it from scratch. When the customer success team makes an account for someone, that person gets an email link. They set a password, confirm the info we already have, find their coworkers and take a short tour. It’s now live.',
+    problems: P([['A long sign-up form', 'After clicking the invite link, users had to fill out a form with 12+ fields. It asked too much, so a lot of people didn’t want to fill it out.'], ['An empty first screen', 'New users landed on an empty dashboard with no coworkers and nothing explaining the tools.'], ['No idea what anything was', 'The sidebar lists everything, but nothing tells you what VMail, VChat or VFax are for.']]),
+    solutions: P([['Confirm, don’t retype', 'We already have their info, so they just check it, add a photo and keep going.'], ['Find your coworkers', 'A short list of people at your facility you can connect with right away.'], ['A short tour', 'Three stops that show the sidebar in groups, like patient-specific features, instead of one feature at a time.']]),
+    process: {
+      note: 'The tour took the most tries',
+      steps: P([
+        ['Looked at other onboarding', 'I looked at how apps like LinkedIn welcome new users, plus my own ideas.'],
+        ['Drafted it in Claude Design', 'I made the screens in Claude Design first, then gave the drafts to Claude Code to build.'],
+        ['Lots of feedback', 'The team gave a lot of feedback, so I went through many rounds of changes.'],
+        ['Now it’s live', 'New users see it the first time they log in.'],
+      ]),
+      blocks: [
+        { title: 'what changed from feedback', tone: 'sage', items: P([
+          ['Simpler wording', 'Shorter and simpler, so users don’t have too much to read.'],
+          ['Finding coworkers', 'I changed how the coworker step works.'],
+          ['The tour', 'I changed the order things show up in, and grouped the sidebar by what it’s for instead of showing each feature one by one.'],
+        ]) },
+        { title: 'other pages I designed', tone: 'ink', items: P([
+          ['Getting into the account', 'The text message code, password setup and HIPAA agreement pages.'],
+        ]) },
+      ] },
     sections: [
-      { h: 'Profile confirmation', img: 4 },
-      { h: 'Team discovery', img: 5 },
-      { h: 'Category-grouped tour', img: 6 } ] },
+      { h: 'find your coworkers', img: 3 },
+      { h: 'the tour groups the sidebar by what it’s for', img: 4 },
+      { h: 'the invite email, drafted in Claude Design', img: 5 } ],
+    upClose: [
+      { h: 'the last step: welcome, then take the tour or explore', file: 'onboarding-welcome.webp' } ] },
 ];
 
 const OUTCOMES = {
   vtask: 'shipped to production ✓',
-  onboarding: '12 fields → 4, 10 tour stops → 3',
+  onboarding: 'designed from scratch, now live',
   vdrive: 'redesigned and live',
   calendar: 'live and used a lot more',
   vmail: 'fully redesigned and live',
