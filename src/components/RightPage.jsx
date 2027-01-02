@@ -115,7 +115,6 @@ function AboutRight() {
         <div style={{ aspectRatio: '4/5', overflow: 'hidden' }}>
           <Img src={asset('portrait.webp')} alt="Evangelina Le" className="cover-img" />
         </div>
-        <div className="hand portrait__cap">me, probably near a plant</div>
       </div>
       <div>
         <div className="hand list__title list__title--ink" style={{ paddingBottom: '.6cqh' }}>experience</div>

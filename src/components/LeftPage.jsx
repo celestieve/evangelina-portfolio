@@ -117,9 +117,8 @@ function AboutLeft() {
     <div className="stack stack--gap-lg">
       <div className="hand hand--label">about me</div>
       <h1 className="about__title">I design it, <span className="sage">then help build it.</span></h1>
-      <p className="case__overview" style={{ maxWidth: '40ch' }}>I'm Evangelina, a recent UAB graduate and UX Designer &amp; Frontend Developer at VitalEngine, where I design clinical tools for physicians, nurses and care teams.</p>
-      <p className="about__body">Most of my projects start with watching how a team actually works. Then I prototype in real code and stay through code review, so the final product looks like what we designed. In college I was creative director for the Vietnamese Student Association for three years. That's where I learned to sweat the visual details.</p>
-      <div className="hand about__aside">off the clock: plants, stars &amp; art</div>
+      <p className="case__overview" style={{ maxWidth: '40ch' }}>I'm Evangelina, a UAB graduate and UX Designer &amp; Frontend Developer at VitalEngine, where I design clinical tools for physicians, nurses and care teams.</p>
+      <p className="about__body">For redesigns, I start by going through the old design myself, looking at what people like in other apps, and asking the people who hear the complaints. Then I build it in real code with Claude Code and stay through code review, so what ships looks like what I designed. I&apos;ve also been designing and building our iOS and Android screens. Before VitalEngine, I was creative director for the Vietnamese Student Association at UAB, where I learned to sweat the visual details.</p>
       <div className="pills">
         <a href={`mailto:${SITE.email}`} className="pill pill--solid">{SITE.email}</a>
         <a href={SITE.resume} target="_blank" rel="noreferrer" className="pill">Resume ↗</a>

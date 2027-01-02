@@ -252,7 +252,7 @@ CASES.forEach((c, i) => {
   c.upClose?.forEach((s) => { s.src = asset(s.file); });
 });
 
-export const SKILLS = ['Figma', 'Claude Design', 'Claude Code', 'React', 'TypeScript', 'Tailwind', 'Vue', 'Node.js', 'Firebase', 'Git / GitHub', 'Usability testing', 'Design systems', 'Photoshop', 'Illustrator', 'Lightroom'];
+export const SKILLS = ['Figma', 'Claude Design', 'Claude Code', 'React', 'JavaScript', 'SwiftUI', 'Jetpack Compose', 'Vue', 'Node.js', 'Git / GitHub', 'Design systems', 'Accessibility (WCAG)', 'Photoshop', 'Illustrator', 'Lightroom'];
 
 export const EXPERIENCE = [
   { org: 'VitalEngine', when: '2026 → now', role: 'UX Designer & Frontend Developer' },
