@@ -42,16 +42,6 @@
     "height": 2682,
     "small": 800
   },
-  "mixify-1": {
-    "width": 1600,
-    "height": 665,
-    "small": 800
-  },
-  "nexo-1": {
-    "width": 1600,
-    "height": 665,
-    "small": 800
-  },
   "onboarding-1": {
     "width": 1191,
     "height": 744,
@@ -261,50 +251,229 @@
     "height": 1005,
     "small": 800
   },
-  "vsa-1": {
-    "width": 1600,
-    "height": 1003,
+  "vsa-beige-1": {
+    "width": 519,
+    "height": 646
+  },
+  "vsa-beige-2": {
+    "width": 521,
+    "height": 649
+  },
+  "vsa-beige-3": {
+    "width": 523,
+    "height": 652
+  },
+  "vsa-beige-4": {
+    "width": 627,
+    "height": 784
+  },
+  "vsa-beige-5": {
+    "width": 624,
+    "height": 786
+  },
+  "vsa-cover-dance": {
+    "width": 1080,
+    "height": 1350,
     "small": 800
   },
-  "vsa-2": {
-    "width": 1600,
-    "height": 1095,
+  "vsa-cover-duets": {
+    "width": 1080,
+    "height": 1080,
     "small": 800
   },
-  "vsa-3": {
-    "width": 1600,
-    "height": 1056,
+  "vsa-cover-idol": {
+    "width": 1080,
+    "height": 1080,
     "small": 800
   },
-  "vsa-4": {
-    "width": 1600,
-    "height": 1114,
+  "vsa-cover-legacy": {
+    "width": 1080,
+    "height": 1080,
     "small": 800
   },
-  "vsa-5": {
-    "width": 1600,
-    "height": 1142,
+  "vsa-dance-1": {
+    "width": 1080,
+    "height": 1350,
     "small": 800
   },
-  "vsa-6": {
-    "width": 1600,
-    "height": 1127,
+  "vsa-dance-2": {
+    "width": 1080,
+    "height": 1350,
     "small": 800
   },
-  "vsa-7": {
-    "width": 1600,
-    "height": 953,
+  "vsa-dance-3": {
+    "width": 1080,
+    "height": 1350,
     "small": 800
   },
-  "vsa-8": {
-    "width": 1600,
-    "height": 1061,
+  "vsa-dance-4": {
+    "width": 1080,
+    "height": 1350,
     "small": 800
   },
-  "vsa-9": {
-    "width": 1560,
-    "height": 1140,
+  "vsa-dance-5": {
+    "width": 1080,
+    "height": 1350,
     "small": 800
+  },
+  "vsa-dance-6": {
+    "width": 1080,
+    "height": 1350,
+    "small": 800
+  },
+  "vsa-dance-7": {
+    "width": 1080,
+    "height": 1350,
+    "small": 800
+  },
+  "vsa-duets-1": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-duets-2": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-duets-3": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-hearts-1": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-hearts-2": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-hearts-3": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-hearts-4": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-hearts-5": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-hearts-6": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-hearts-7": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-hearts-8": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-idol-1": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-idol-2": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-idol-3": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-idol-4": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-idol-5": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-idol-6": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-legacy-1": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-legacy-2": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-legacy-3": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-legacy-4": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-legacy-5": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-legacy-6": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-legacy-7": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-legacy-8": {
+    "width": 1080,
+    "height": 1080,
+    "small": 800
+  },
+  "vsa-navy-1": {
+    "width": 648,
+    "height": 647
+  },
+  "vsa-navy-2": {
+    "width": 646,
+    "height": 645
+  },
+  "vsa-navy-3": {
+    "width": 646,
+    "height": 645
+  },
+  "vsa-navy-4": {
+    "width": 643,
+    "height": 646
+  },
+  "vsa-navy-5": {
+    "width": 646,
+    "height": 645
+  },
+  "vsa-navy-6": {
+    "width": 647,
+    "height": 648
   },
   "vtask-1": {
     "width": 1600,
@@ -323,12 +492,12 @@
   },
   "vtask-5": {
     "width": 1600,
-    "height": 900,
+    "height": 1000,
     "small": 800
   },
   "vtask-6": {
     "width": 1600,
-    "height": 900,
+    "height": 737,
     "small": 800
   }
 }

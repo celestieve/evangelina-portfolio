@@ -108,11 +108,6 @@ function StudioIntro() {
       <div className="mono">Creative Director · Vietnamese Student Association, UAB · 2022–2025</div>
       <h1 className="studio__title">Lotus Under <span className="sage">the Lights</span></h1>
       <p className="case__overview">Brand identity, social campaigns and merch for UAB's largest annual cultural show, two years in a row. Every performer and committee got their own reveal graphic.</p>
-      <div className="stats">
-        {[['+32%', 'merch sales'], ['+40%', 'pre-event engagement'], ['300+', 'attendees']].map(([n, l]) => (
-          <div key={l}><div className="stats__num">{n}</div><div className="mono">{l}</div></div>
-        ))}
-      </div>
     </div>
   );
 }

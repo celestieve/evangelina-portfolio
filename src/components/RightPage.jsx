@@ -7,6 +7,7 @@ export default function RightPage({ rp }) {
   if (rp.probsol) return <ProblemSolution rp={rp} />;
   if (rp.blocks) return <Blocks blocks={rp.blocks} note={rp.note} />;
   if (rp.shot) return <Shot rp={rp} />;
+  if (rp.pile) return <Pile rp={rp} />;
   if (rp.aboutR) return <AboutRight />;
   return null;
 }
@@ -24,8 +25,8 @@ function Collage() {
         <span className="tape" style={{ left: '18%', width: '30%', transform: 'rotate(-5deg)' }} />
       </a>
       <a href="#/work/onboarding" className="hand collage__note" style={{ left: '5%', top: '46%', width: '27%', transform: 'rotate(-4deg)' }}>onboarding: 12 fields → 4</a>
-      <a href="#/studio" className="collage__card collage__card--dark" style={{ left: '8%', top: '66%', width: '32%', '--r': '-4deg', '--rh': '-2deg' }}>
-        <div className="collage__img" style={{ aspectRatio: '1/1' }}><Img src={asset('vsa-2.webp')} sizes="(max-width: 760px) 40vw, 16vw" alt="Lotus Under the Lights graphic" style={{ objectPosition: 'center 30%' }} /></div>
+      <a href="#/studio" className="collage__card" style={{ left: '8%', top: '66%', width: '32%', '--r': '-4deg', '--rh': '-2deg' }}>
+        <div className="collage__img" style={{ aspectRatio: '1/1' }}><Img src={asset('vsa-cover-legacy.webp')} sizes="(max-width: 760px) 40vw, 16vw" alt="Viet Idol Girls Legacy cover" /></div>
       </a>
       <a href="#/studio" className="hand collage__note" style={{ left: '46%', top: '74%', width: '34%', transform: 'rotate(-2deg)' }}>posters, for fun →</a>
     </>
@@ -77,6 +78,31 @@ function Shot({ rp }) {
       </div>
       <div className="hand shot__cap">{rp.cap}</div>
       <Lightbox items={[{ src: rp.src, alt: rp.alt, cap: rp.cap }]} index={zoom.index} onClose={zoom.close} onChange={zoom.setIndex} />
+    </div>
+  );
+}
+
+// Prints scattered on a table. Hover lifts one to the top; click opens it big.
+function Pile({ rp }) {
+  const zoom = useLightbox();
+  return (
+    <div className="pile">
+      <div className="pile__table">
+        {rp.items.map((p, i) => (
+          <button
+            key={p.src}
+            type="button"
+            className="pile__print zoom"
+            style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.w}%`, '--r': p.rot, zIndex: i + 1 }}
+            onClick={() => zoom.open(i)}
+            aria-label={`View larger: ${p.alt}`}
+          >
+            <Img src={p.src} alt="" sizes="(max-width: 760px) 45vw, 20vw" />
+          </button>
+        ))}
+      </div>
+      {rp.cap && <div className="hand shot__cap">{rp.cap}</div>}
+      <Lightbox items={rp.items.map((p) => ({ src: p.src, alt: p.alt }))} index={zoom.index} onClose={zoom.close} onChange={zoom.setIndex} />
     </div>
   );
 }

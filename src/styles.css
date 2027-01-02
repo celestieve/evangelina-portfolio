@@ -166,8 +166,6 @@ img { display: block; max-width: 100%; }
 
 /* ---------- studio intro (left) ---------- */
 .studio__title { font-family: var(--f-serif); font-weight: 400; font-size: clamp(34px, 10cqh, max(96px, min(10 * var(--fit), 139px))); line-height: .94; letter-spacing: -.02em; margin: 0; }
-.stats { display: flex; gap: 4%; row-gap: 12px; flex-wrap: wrap; margin-top: auto; border-top: 1.5px solid var(--ink); padding-top: 2.4cqh; }
-.stats__num { font-family: var(--f-serif); font-size: clamp(28px, 6.4cqh, max(56px, min(6.4 * var(--fit), 81px))); line-height: 1; }
 
 /* ---------- about (left) ---------- */
 .about__title { font-family: var(--f-serif); font-weight: 400; font-size: clamp(30px, 8cqh, max(76px, min(8 * var(--fit), 110px))); line-height: .98; letter-spacing: -.02em; margin: 0; }
@@ -193,7 +191,6 @@ img { display: block; max-width: 100%; }
   transition: transform .3s ease;
 }
 .collage__card:hover { transform: rotate(var(--rh)) translateY(-4px); }
-.collage__card--dark { background: #191919; padding: 1.4%; }
 .collage__img { overflow: hidden; }
 .collage__img img { width: 100%; height: 100%; object-fit: cover; }
 .collage__note { position: absolute; font-size: clamp(18px, 1.9vw, 26px); }
@@ -217,6 +214,18 @@ img { display: block; max-width: 100%; }
 .shot { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.4cqh; }
 .shot__img { max-width: 100%; max-height: 56cqh; width: auto; height: auto; }
 .shot__cap { font-size: clamp(20px, 4cqh, max(32px, min(4 * var(--fit), 46px))); transform: rotate(-1.5deg); text-align: center; max-width: 26ch; }
+
+/* ---------- pile of prints (right, graphics intro) ---------- */
+.pile { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqh; }
+.pile__table { position: relative; width: min(100%, 84cqh); aspect-ratio: 1 / 1.08; }
+.pile__print {
+  position: absolute; background: #fff; padding: 2.2% 2.2% 2.2%;
+  box-shadow: var(--shadow-photo); transform: rotate(var(--r));
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.pile__print img { display: block; width: 100%; height: auto; }
+.pile__print:hover, .pile__print:focus-visible { z-index: 20 !important; transform: rotate(0deg) scale(1.06); box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .45); }
+.is-narrow .pile__table { width: 100%; }
 
 /* ---------- about (right) ---------- */
 .portrait { position: relative; align-self: center; width: min(100%, 18cqh); min-width: 120px; margin-top: 2cqh; flex-shrink: 0; background: #fff; padding: 1.2cqh 1.2cqh .4cqh; transform: rotate(-2.5deg); box-shadow: var(--shadow-photo); }
@@ -250,9 +259,14 @@ img { display: block; max-width: 100%; }
 .compare__hint { position: absolute; left: 0; right: 0; bottom: 9cqh; text-align: center; font-size: clamp(20px, 3.8cqh, max(30px, min(3.8 * var(--fit), 44px))); }
 
 /* Side padding % is of the whole spread (the containing block), so 4.5% = 9% of one page */
-.half { position: absolute; container-type: size; padding: 13cqh 4.5% 11cqh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5cqh; }
+.half { position: absolute; container-type: size; padding: 10cqh 3.5% 9cqh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.5cqh; }
 .half__item { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 1.6cqh; max-width: 100%; min-height: 0; }
 .half__img { max-width: 100%; width: auto; height: auto; }
+.half--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; justify-items: center; gap: 2.5cqh 3%; padding-top: 9cqh; padding-bottom: 8cqh; }
+.half--grid .half__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.half--grid .photo { padding: 1cqh; }
+.is-narrow .half--grid { gap: 18px 5%; }
+.is-narrow .half--grid .half__item { width: 100%; }
 .half__cap { font-size: clamp(18px, 3.6cqh, max(28px, min(3.6 * var(--fit), 41px))); text-align: center; max-width: 30ch; transform: rotate(-1deg); }
 
 /* ---------- cover ---------- */

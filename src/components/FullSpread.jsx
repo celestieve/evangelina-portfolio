@@ -18,7 +18,7 @@ const FullSpread = forwardRef(function FullSpread({ full, narrow, label }, ref) 
     const offset = side === 'L' ? 0 : L.length;
     if (!items.length) return null;
     return (
-      <div className="half" style={half(side)}>
+      <div className={full.grid ? 'half half--grid' : 'half'} style={half(side)}>
         {items.map((g, j) => (
           <figure key={g.src} className="half__item">
             <div className="photo" style={{ background: g.bg, transform: `rotate(${g.rot})` }}>

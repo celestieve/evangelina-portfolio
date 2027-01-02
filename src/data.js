@@ -282,21 +282,43 @@ CASES.forEach((c, ci) => {
   add(base, c.title, null, null, { slider: true, title: c.title, before: c.beforeSrc, after: c.afterSrc });
   const K = c.sections.slice(0, 3).map((s, j) => ({ src: s.src, alt: s.h, bg: '#fff', rot: ROTS[(ci + j) % ROTS.length], cap: s.h }));
   // With only two shots, the right one gets a whole page too
-  const rh = K.length === 2 ? '58cqh' : '27cqh';
-  add(base, c.title, null, null, gallery({ L: [{ ...K[0], h: '58cqh' }], R: K.slice(1).map((k) => ({ ...k, h: rh })) }));
+  const rh = K.length === 2 ? '68cqh' : '30cqh';
+  add(base, c.title, null, null, gallery({ L: [{ ...K[0], h: '68cqh' }], R: K.slice(1).map((k) => ({ ...k, h: rh })) }));
   if (c.upClose) {
     const U = c.upClose.map((s, j) => ({ src: s.src, alt: s.h, bg: '#fff', rot: ROTS[(ci + j + 3) % ROTS.length], cap: s.h }));
-    add(base, c.title, null, null, gallery({ cap: 'up close', L: [{ ...U[0], h: '58cqh' }], R: U.slice(1).map((u) => ({ ...u, h: '27cqh' })) }));
+    add(base, c.title, null, null, gallery({ L: [{ ...U[0], h: '68cqh' }], R: U.slice(1).map((u) => ({ ...u, h: '30cqh' })) }));
   }
 });
 
-const V = (n, rot) => ({ src: asset(`vsa-${n}.webp`), alt: 'VSA reveal graphic', bg: '#191919', rot });
-add('studio', 'graphics', { studioIntro: true },
-  { shot: true, src: asset('vsa-2.webp'), alt: 'Lotus Under the Lights reveal graphic', bg: '#191919', cap: 'every performer got their own reveal', rot: '1.5deg' });
-add('studio', 'graphics', null, null, gallery({ cap: '2024 – 2025 · reveal series', L: [V(1, '-1.5deg'), V(3, '1deg')], R: [V(4, '1.2deg'), V(5, '-1deg')] }));
-add('studio', 'graphics', null, null, gallery({ cap: '2023 – 2025 · reveal series', L: [V(6, '1deg'), V(7, '-1.4deg')], R: [V(8, '-.8deg'), V(9, '1.3deg')] }));
-add('studio', 'graphics', null, null, gallery({ cap: 'side projects · UAB', imgH: '50cqh',
-  L: [{ src: asset('nexo-1.webp'), alt: 'Nexo', bg: '#fff', rot: '-1.2deg', cap: 'Nexo: senior capstone. Calendar, tasks and notes in one app. Team lead + React/Firebase.' }],
-  R: [{ src: asset('mixify-1.webp'), alt: 'Mixify', bg: '#fff', rot: '1deg', cap: 'Mixify: genre-based playlists on the Spotify API. Team lead, design + Vue.' }] }));
+// VSA graphics: a pile of covers on the intro page, then one spread per group.
+const VSA_ROTS = ['-2deg', '1.5deg', '-1deg', '2deg', '1deg', '-1.5deg', '.8deg', '-.6deg'];
+const vsa = (key, n, alt) => Array.from({ length: n }, (_, j) => (
+  { src: asset(`vsa-${key}-${j + 1}.webp`), alt, bg: '#fff', rot: VSA_ROTS[j % VSA_ROTS.length] }));
+const VSA_GROUPS = [
+  { key: 'idol', n: 6, alt: 'Viet Idol reveal graphic' },
+  { key: 'legacy', n: 8, alt: 'Viet Idol Girls reveal graphic' },
+  { key: 'hearts', n: 8, alt: 'Performer reveal graphic' },
+  { key: 'dance', n: 7, alt: 'Modern Dance reveal graphic' },
+  { key: 'duets', n: 3, alt: 'Duet reveal graphic' },
+  { key: 'navy', n: 6, alt: 'Committee reveal graphic' },
+  { key: 'beige', n: 5, alt: 'Committee reveal graphic' },
+];
+const C = (file, alt, rot, x, y, w) => ({ src: asset(`vsa-${file}.webp`), alt, rot, x, y, w });
+add('studio', 'graphics', { studioIntro: true }, { pile: true, items: [
+  C('navy-1', 'Directors reveal graphic', '-7deg', 4, 4, 40),
+  C('cover-duets', 'Duets cover', '5deg', 52, 2, 40),
+  C('cover-dance', 'Modern Dance cover', '-3deg', 30, 20, 36),
+  C('hearts-1', 'Performer reveal graphic', '8deg', 58, 34, 38),
+  C('cover-idol', 'Viet Idol cover', '-9deg', 2, 40, 40),
+  C('beige-1', 'Logistics committee reveal graphic', '4deg', 24, 50, 34),
+  C('cover-legacy', 'Viet Idol Girls Legacy cover', '-2deg', 50, 58, 40),
+] });
+VSA_GROUPS.forEach((g) => {
+  const items = vsa(g.key, g.n, g.alt);
+  const half = Math.ceil(items.length / 2);
+  add('studio', 'graphics', null, null, items.length <= 3
+    ? gallery({ L: [{ ...items[0], h: '68cqh' }], R: items.slice(1).map((i) => ({ ...i, h: '33cqh' })) })
+    : gallery({ grid: true, imgH: '39cqh', L: items.slice(0, half), R: items.slice(half) }));
+});
 
 add('about', 'about', { aboutL: true }, { aboutR: true });

@@ -31,7 +31,7 @@ const ROUTES = [
   { name: '05-case-gallery', hash: '#/work/vtask/4' },
   { name: '06-graphics', hash: '#/studio' },
   { name: '07-graphics-gallery', hash: '#/studio/2' },
-  { name: '08-side-projects', hash: '#/studio/4' },
+  { name: '08-graphics-duets', hash: '#/studio/6' },
   { name: '09-about', hash: '#/about' },
 ];
 
